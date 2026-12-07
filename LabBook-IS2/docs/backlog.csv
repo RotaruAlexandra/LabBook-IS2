@@ -1,0 +1,17 @@
+title,body,labels,milestone
+US-01 Rezervare echipament,"Ca student vreau să rezerv un echipament pe un interval, ca să nu se suprapună cu alții.","story,reservations",Etapa 2
+US-02 Reguli de rezervare configurabile,"Reguli IReservationRule (durată, program, fereastră, disponibilitate, suprapunere) cu valori în appsettings.json.","story,reservations",Etapa 2
+US-03 Anulare rezervare,"Ca student vreau să anulez o rezervare activă, ca să elibereze echipamentul.","story,reservations",Etapa 2
+US-04 Pagina principală,Ca utilizator vreau să văd următoarele rezervări active.,"story,home",Etapa 2
+US-05 CRUD echipamente,"Ca administrator de laborator gestionez echipamentele (stare, laborator, categorie).","story,equipment",Etapa 2
+US-06 CRUD laboratoare și categorii,Ca administrator gestionez laboratoarele și categoriile; ștergere blocată dacă au echipamente.,"story,labs",Etapa 2
+US-07 CRUD utilizatori,"Ca administrator gestionez utilizatorii (rol, email unic).","story,users",Etapa 2
+T-01 Schelet solution + EF Core + PostgreSQL,"DbContext, entități, indecși unici, DeleteBehavior.Restrict.","task,backend",Etapa 2
+"T-02 Servicii, repository-uri și DI","Interfețe Query/Command, EfRepository, înregistrare în DI.","task,backend",Etapa 2
+T-03 Controlere subțiri și view-uri Razor,"CrudController generic, view-uri în română cu Bootstrap 5.","task,frontend",Etapa 2
+T-04 Date demo la prima pornire,DatabaseInitializer: EnsureCreated + seed.,"task,backend",Etapa 2
+T-05 Teste unitare pentru reguli,"xUnit pentru DurationRule, WorkingHoursRule, BookingWindowRule.","task,tests",Etapa 2
+T-06 Dockerfile multi-stage non-root,"Build + runtime, USER app.","task,docker",Etapa 3
+T-07 docker-compose + .env,"web + db, volum, healthcheck, depends_on service_healthy.","task,docker",Etapa 3
+T-08 Scripturi up/down/reset/logs,Scripturi în scripts/.,"task,docker",Etapa 3
+T-09 Documentația Etapei 1,"User stories, arhitectură, ERD, backlog.","task,docs",Etapa 1

@@ -1,0 +1,30 @@
+@model IReadOnlyList<ReservationDto>
+@{ ViewData["Title"] = "Acasă"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1>LabBook</h1>
+    <p class="text-muted mb-0">Rezervarea echipamentelor din laboratoarele FIIR pentru lucrările de licență.</p>
+  </div>
+  <a class="btn btn-primary" asp-controller="Reservations" asp-action="Create">Rezervare nouă</a>
+</div>
+<h2 class="h4 mt-4">Următoarele rezervări active</h2>
+@if (Model.Count == 0)
+{
+  <p class="text-muted">Nu există rezervări active.</p>
+}
+else
+{
+  <table class="table table-striped">
+    <thead><tr><th>Echipament</th><th>Utilizator</th><th>Început</th><th>Sfârșit</th><th>Scop</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+      <tr>
+        <td>@r.EquipmentName</td><td>@r.UserName</td>
+        <td>@r.StartTime.ToString("dd.MM.yyyy HH:mm")</td><td>@r.EndTime.ToString("dd.MM.yyyy HH:mm")</td>
+        <td>@r.Purpose</td>
+      </tr>
+    }
+    </tbody>
+  </table>
+}

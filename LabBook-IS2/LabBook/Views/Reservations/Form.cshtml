@@ -1,0 +1,15 @@
+@model ReservationDto
+@{ ViewData["Title"] = Model.Id == 0 ? "Rezervare nouă" : "Editare rezervare"; }
+<h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@Model.Id">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="mb-3"><label asp-for="EquipmentId" class="form-label"></label><select asp-for="EquipmentId" asp-items="(SelectList)ViewBag.Equipment" class="form-select"><option value="">-- alegeți --</option></select><span asp-validation-for="EquipmentId" class="text-danger"></span></div>
+  <div class="mb-3"><label asp-for="UserId" class="form-label"></label><select asp-for="UserId" asp-items="(SelectList)ViewBag.Users" class="form-select"><option value="">-- alegeți --</option></select><span asp-validation-for="UserId" class="text-danger"></span></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="StartTime" class="form-label"></label><input asp-for="StartTime" class="form-control" /></div>
+    <div class="col-md-6 mb-3"><label asp-for="EndTime" class="form-label"></label><input asp-for="EndTime" class="form-control" /></div>
+  </div>
+  <div class="mb-3"><label asp-for="Purpose" class="form-label"></label><input asp-for="Purpose" class="form-control" /><span asp-validation-for="Purpose" class="text-danger"></span></div>
+  <div class="mb-3"><label asp-for="ThesisTitle" class="form-label"></label><input asp-for="ThesisTitle" class="form-control" /></div>
+  <button class="btn btn-primary">Salvează</button> <a class="btn btn-secondary" asp-action="Index">Renunță</a>
+</form>

@@ -1,0 +1,8 @@
+@model CategoryDto
+@{ ViewData["Title"] = Model.Id == 0 ? "Categorie nouă" : "Editare categorie"; }
+<h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@Model.Id">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+  <button class="btn btn-primary">Salvează</button> <a class="btn btn-secondary" asp-action="Index">Renunță</a>
+</form>

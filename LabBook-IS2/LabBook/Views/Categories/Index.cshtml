@@ -1,0 +1,12 @@
+@model IReadOnlyList<CategoryDto>
+@{ ViewData["Title"] = "Categorii"; }
+<div class="d-flex justify-content-between mb-3"><h1>Categorii de echipamente</h1><a class="btn btn-primary align-self-center" asp-action="Create">Adaugă</a></div>
+<table class="table table-striped">
+  <thead><tr><th>Nume</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var x in Model)
+  {
+    <tr><td>@x.Name</td><td class="text-end"><partial name="_RowActions" model="x.Id" /></td></tr>
+  }
+  </tbody>
+</table>

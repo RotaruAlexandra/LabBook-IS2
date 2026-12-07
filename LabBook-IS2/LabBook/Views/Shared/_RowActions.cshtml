@@ -1,0 +1,5 @@
+@model int
+<a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@Model">Editează</a>
+<form asp-action="Delete" asp-route-id="@Model" method="post" class="d-inline" onsubmit="return confirm('Sigur doriți ștergerea?')">
+  <button class="btn btn-sm btn-outline-danger">Șterge</button>
+</form>

@@ -1,0 +1,23 @@
+@model IReadOnlyList<ReservationDto>
+@{ ViewData["Title"] = "Rezervări"; }
+<div class="d-flex justify-content-between mb-3"><h1>Rezervări</h1><a class="btn btn-primary align-self-center" asp-action="Create">Rezervare nouă</a></div>
+<table class="table table-striped">
+  <thead><tr><th>Echipament</th><th>Utilizator</th><th>Început</th><th>Sfârșit</th><th>Scop</th><th>Teză</th><th>Stare</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var x in Model.OrderByDescending(r => r.StartTime))
+  {
+    <tr class="@(x.Status == ReservationStatus.Cancelled ? "text-muted" : "")">
+      <td>@x.EquipmentName</td><td>@x.UserName</td>
+      <td>@x.StartTime.ToString("dd.MM.yyyy HH:mm")</td><td>@x.EndTime.ToString("dd.MM.yyyy HH:mm")</td>
+      <td>@x.Purpose</td><td>@x.ThesisTitle</td><td>@x.Status.DisplayName()</td>
+      <td class="text-end text-nowrap">
+        @if (x.Status == ReservationStatus.Active)
+        {
+          <form asp-action="Cancel" asp-route-id="@x.Id" method="post" class="d-inline"><button class="btn btn-sm btn-outline-warning">Anulează</button></form>
+        }
+        <partial name="_RowActions" model="x.Id" />
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

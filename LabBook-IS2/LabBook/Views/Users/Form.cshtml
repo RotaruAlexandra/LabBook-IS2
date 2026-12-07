@@ -1,0 +1,10 @@
+@model UserDto
+@{ ViewData["Title"] = Model.Id == 0 ? "Utilizator nou" : "Editare utilizator"; }
+<h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@Model.Id">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+  <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+  <div class="mb-3"><label asp-for="Role" class="form-label"></label><select asp-for="Role" asp-items="Html.GetEnumSelectList<UserRole>()" class="form-select"></select></div>
+  <button class="btn btn-primary">Salvează</button> <a class="btn btn-secondary" asp-action="Index">Renunță</a>
+</form>
